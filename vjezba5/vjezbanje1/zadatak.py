@@ -12,18 +12,20 @@ def bfs(graph, start):
     return dist
 
 
-def dfs(graph, start, visited=None):
+def dfs(graph, start, l= None, visited=None):
     if visited is None:
         visited = set()
+    if l is None:
+        l = []
 
     visited.add(start)
-    print(start)
+    l.append(start)
 
     for v in graph[start]:
         if v not in visited:
-            dfs(graph, v, visited)
+            dfs(graph, v, l, visited)
 
-    return visited
+    return l
 
 def main():
     graph = {
@@ -42,7 +44,7 @@ def main():
         vrhovi = [v for v in dist if dist[v] == d]
         print(f"{d}: {', '.join(map(str, sorted(vrhovi)))}")
 
-    dfs(graph, 4)
+    print(dfs(graph, 4))
 
 if __name__ == "__main__":
     main()
