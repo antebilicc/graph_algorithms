@@ -1,31 +1,39 @@
 from collections import deque
 import help
 
-def je_ciklus(graph):
+def bfs(graph, start):
+    dist = {start:0}
+    q = deque([start])
+    while q:
+        u = q.popleft()
+        for v in graph[u]:
+            if v not in dist:
+                dist[v] = dist[u] + 1
+                q.append(v)
+    return dist
+
+def is_connected(graph):
+    start = min(graph)
+    return len(bfs(graph, start)) == len(graph)
+
+
+def je_ciklus_graf(graph):
+    if len(graph) < 3:
+        return False
     for v in graph:
         if len(graph[v]) != 2:
             return False
-
-    start = next(iter(graph))
-    posjeceni = {start}
-    red = deque([start])
-
-    while red:
-        u = red.popleft()
-
-        for v in graph[u]:
-            if v not in posjeceni:
-                posjeceni.add(v)
-                red.append(v)
-
-    return len(posjeceni) == len(graph)
+    return is_connected(graph)
 
 
 def main():
     graph = help.read_graph('a.txt')
     print(graph)
 
-    print(je_ciklus(graph))
+    print(je_ciklus_graf(graph))
+
+    graph2 = {1: {2,3}, 2: {1,3}, 3: {1,2}}
+    print(je_ciklus_graf(graph2))
 
 
 if __name__ == "__main__":
