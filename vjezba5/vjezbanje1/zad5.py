@@ -12,7 +12,7 @@ def distance(graph, u, v):
                 q.append(y)
 
     print(dist)
-    return dist[v]
+    return dist[v] if v in dist else None
 
 def main():
     a= help.read_graph("a.txt")

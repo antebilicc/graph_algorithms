@@ -13,8 +13,9 @@ def has_path(graph, u, v, visited = None):
     return False
 
 def main():
-    graf = help.read_graph("a.txt")
+    graf = help.read_graph("b.txt")
     print(graf)
+    print(has_path(graf, 2, 7))
 
 if __name__ == "__main__":
     main()
